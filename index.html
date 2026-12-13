@@ -165,10 +165,11 @@ function route(){
   const p = P.find(x => x.id === location.hash.slice(1));
   if(!p){ renderHome(); home.hidden=false; det.hidden=true; return; }
   det.innerHTML = `
+    <a class="back" href="#" aria-label="Back">‹</a>
     <div class="pgw">
     <aside class="side"><img src="img/profil.jpg" alt="Daniel Kunert"><h1>Daniel Kunert</h1>${document.querySelector('.ig').outerHTML}</aside>
     <section class="pg">
-      <div class="hero"><a class="back" href="#" aria-label="Back">‹</a><img src="${p.hero}" alt="${esc(p.title)}"></div>
+      <div class="hero"><img src="${p.hero}" alt="${esc(p.title)}"></div>
       <h1>${esc(p.title)}</h1>${price(p)}
       ${p.body.map(t=>`<p>${esc(t)}</p>`).join('')}
       <h2>${p.booking?'Work With Me 1:1':esc(p.cta)}</h2>${p.booking?`<div class="cal" data-booking style="margin-bottom:32px"></div>`:''}
