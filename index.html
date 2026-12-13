@@ -180,7 +180,6 @@ function route(){
       ${p.body.map(t=>`<p>${esc(t)}</p>`).join('')}
       <h2>${p.booking?'Work With Me 1:1':esc(p.cta)}</h2>${p.booking?`<div class="cal" data-booking style="margin-bottom:32px"></div>`:''}
       ${sum(p)}<div class="buy">${buyBtn(p, p.buy)}</div>
-      <div class="bar">${price(p)}${buyBtn(p, p.buy)}</div>
     </section>
     </div>`;
   renderBooking();
