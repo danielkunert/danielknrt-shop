@@ -129,12 +129,12 @@ function timesHTML(){
 const bookLink = p => `${p.link}?client_reference_id=${S.date}_${S.time.replace(':','')}`;
 const buyBtn = (p, label) => p.booking
   ? `<button class="btn" data-book ${S.date&&S.time?'':'disabled'}>${esc(label)}</button>`
-  : `<a class="btn" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(label)}</a>`;
+  : `<a class="btn" href="${esc(p.link)}">${esc(label)}</a>`;
 const card = p => `
   <article class="card" style="order:${P.indexOf(p)}">
     <div class="top"><img src="${p.thumb}" alt=""><div><h3>${esc(p.title)}</h3><p>${esc(p.sub)}</p>${price(p)}</div></div>
     ${p.ready?'<div class="ready"><i>↓</i>Ready To Download</div>':''}
-    ${p.booking?`<div class="cal">${calHTML()}</div><a class="btn" href="#${p.id}">${esc(p.cta)}</a>`:buyBtn(p, p.cta)}
+    ${p.booking?`<div class="cal">${calHTML()}</div>`:''}<a class="btn" href="#${p.id}">${esc(p.cta)}</a>
     ${p.nomore?'':`<a class="more" href="#${p.id}">Learn More</a>`}
   </article>`;
 const col = ids => '<div>' + ids.map(i => card(P[i])).join('') + '</div>';
@@ -155,7 +155,7 @@ function route(){
       <div class="hero"><img src="${p.hero}" alt="${esc(p.title)}"></div>
       <h1>${esc(p.title)}</h1>${price(p)}
       ${p.body.map(t=>`<p>${esc(t)}</p>`).join('')}
-      ${p.booking?'<h2>Work With Me 1:1</h2><div class="cal" data-booking></div>':''}
+      ${p.booking?'<h2>Work With Me 1:1</h2><div class="cal" data-booking></div>':`<h2>${esc(p.cta)}</h2>${buyBtn(p, p.buy)}`}
     </section>
     <div class="bar">${price(p)}${buyBtn(p, p.buy)}</div>`;
   renderBooking();
