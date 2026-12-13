@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daniel Kunert</title>
+<meta name="claude:search" content="A dark navy link-in-bio shop page with a round profile photo, name and Instagram icon, followed by a two-column grid of product cards with thumbnails, prices and white buy buttons, including a booking calendar with time slots for a coaching call. Each product opens its own detail view with a wide header image, description and a sticky checkout bar. Similar to a creator storefront or link-in-bio store.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000c1b;--line:rgba(255,255,255,.2);--ink:#fff;--mute:rgba(255,255,255,.533);--box:#1b2533;
+--sans:'DM Sans','Segoe UI',system-ui,sans-serif;--serif:'Instrument Serif','Playfair Display',Georgia,serif;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:#ededed;font:16px/1.5 var(--sans);overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:400;font-family:var(--serif);color:var(--ink)}
+a{color:inherit}
+button{font-family:inherit}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:830px;margin:0 auto;padding:48px 16px 40px}
+.head{text-align:center;margin-bottom:79px}
+.head img{width:180px;height:180px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 24px}
+.head h1{font-size:32px;line-height:1}
+.ig{display:inline-grid;place-items:center;width:32px;height:32px;margin-top:22px}
+.ig span{display:grid;place-items:center;width:24px;height:24px;border-radius:6px;background:rgba(255,255,255,.533)}
+.ig svg{width:14px;height:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;align-items:start}
+.card{display:grid;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px;box-shadow:0 5px 15px rgba(0,0,0,.15)}
+.top{display:flex;gap:16px;align-items:flex-start}
+.top img{width:70px;height:70px;object-fit:cover;flex:none}
+.top h3{font-size:20px;line-height:1.1;margin-bottom:4px}
+.top p{margin:0 0 6px;color:var(--mute);font-size:14px;line-height:1.5}
+.price{font-weight:700;color:var(--ink)}
+.price s{color:var(--mute);margin-left:8px}
+.price small{font-weight:500;font-size:14px;margin-left:6px}
+.ready{display:flex;gap:8px;align-items:center;background:var(--box);border-radius:8px;padding:0 12px;height:36px;font-weight:600;font-size:12px;color:#fff}
+.ready i{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#fff;color:#000;font-style:normal;font-size:11px;font-weight:700}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;height:52px;background:#fff;color:#000;font:600 16px/1 var(--sans);text-decoration:none;border-radius:8px;border:0;cursor:pointer;box-shadow:0 5px 15px rgba(0,0,0,.15)}
+.btn:disabled{opacity:.45;cursor:default}
+.more{display:block;text-align:center;font:600 14px/1 var(--sans);text-decoration:none;color:#fff;padding:4px 0}
+.btn:not(:disabled):hover,.more:hover{opacity:.88}
+footer{text-align:center;color:var(--mute);font-size:13px;margin-top:80px}
+.cal{background:var(--box);border-radius:8px;padding:16px 12px}
+.mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.mh b{background:rgba(255,255,255,.1);border-radius:999px;padding:4px 14px;font-size:14px;font-weight:700;color:#fff}
+.mh button{background:none;border:0;color:#fff;font-size:20px;width:32px;height:32px;cursor:pointer}
+.mh button:disabled{opacity:.3;cursor:default}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px 0;text-align:center;font-size:14px}
+.days .wd{font-weight:600;color:#fff;padding-bottom:8px}
+.days .d,.days button{width:34px;height:34px;margin:0 auto;display:grid;place-items:center;border-radius:50%;color:var(--mute);border:0;background:none;font-size:14px}
+.days .out{opacity:.4}
+.days button{color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);cursor:pointer;font-weight:600}
+.days button[aria-pressed=true]{background:#fff;color:#000}
+.tz{text-align:center;font-size:13px;color:var(--mute);font-style:italic;margin:0 0 14px}
+.ttl{text-align:center;font-size:14px;font-weight:600;color:#fff}
+.times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.times button{height:40px;border:1px solid var(--line);border-radius:6px;background:none;color:#fff;font-size:13px;cursor:pointer}
+.times button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.pg{max-width:700px;margin:0 auto;padding:0 20px 120px}
+.hero img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:4px}
+.back{position:fixed;top:12px;left:max(12px,calc(50% - 330px));width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.24);background:rgba(0,12,27,.48);color:#fff;display:grid;place-items:center;text-decoration:none;font-size:20px;z-index:2}
+.pg h1{font-size:clamp(30px,5vw,38px);line-height:1.05;margin:28px 0 10px}
+.pg .price{font-size:20px;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.pg p{margin:0 0 14px}
+.pg h2{font-size:26px;text-align:center;margin:36px 0 18px;padding-top:28px;border-top:1px solid var(--line)}
+.bar{position:fixed;left:0;right:0;bottom:12px;max-width:676px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 10px 10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:3}
+.bar .btn{width:auto;height:42px;padding:0 20px;font-size:15px}
+@media(max-width:767px){.grid{grid-template-columns:minmax(0,1fr)}.grid>div{display:contents}.head{margin-bottom:48px}.bar{left:12px;right:12px}}
+</style>
+</head>
+<body>
+<main id="home" class="wrap">
+  <header class="head">
+    <img src="img/profil.jpg" alt="Daniel Kunert">
+    <h1>Daniel Kunert</h1>
+    <a class="ig" href="https://www.instagram.com/danielknrt" aria-label="Instagram"><span><svg viewBox="0 0 24 24" fill="none" stroke="#000c1b" stroke-width="2.4"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#000c1b"/></svg></span></a>
+  </header>
+  <div id="cards" class="grid"></div>
+  <footer>© Daniel Kunert</footer>
+</main>
+<div id="detail" hidden></div>
+<script>
+{
+const P = [
+  {id:'the-art-of-quiet-class', title:'The Art of Quiet Class', sub:'Intentional Self-Refinement to Live & Lead with Class',
+   price:'€9.99', old:'€19.99', thumb:'img/ebook-thumb.jpg', hero:'img/ebook-cover.jpg', cta:'Get the eBook', buy:'Purchase', ready:true,
+   link:'https://buy.stripe.com/6oU6oI5Xu2SR3gZdaUejK01',
+   body:['Like a well-tailored suit, class is never accidental.','A clear framework to build class and walk into any room with quiet confidence.','Bonus: Exclusive access to a private inner circle.']},
+  {id:'book-a-11-call-60-minutes-with-me', title:'Revnue Consulting 60 Minutes', sub:'Book a private coaching session with me.',
+   price:'€99', thumb:'img/revnue-thumb.png', hero:'img/revnue-hero.png', cta:'Book a 1:1 Call with Me', buy:'Book a Call', booking:true,
+   link:'https://buy.stripe.com/4gMaEYfy4653g3L9YIejK02',
+   body:["Maybe your content isn't landing. Maybe you're stuck at the same follower count. Maybe you post all the time and it never turns into a real audience. This is built to change that.",'Content:','1. 60-Minute 1:1 Call: We analyze your account and current content from A to Z and identify exactly what is holding your growth back.','2. Content Strategy: We create a full content strategy tailored to your account, including what content you should create, how you should structure it, and what you need to focus on.','3. Action Plan: You leave the call with a clear action plan and know exactly what to implement next to grow your personal brand.','Stop posting into the void and start building a personal brand that compounds.']},
+  {id:'alfred-the-personal-branding-ai-agent', title:'Alfred: The Personal Branding AI Agent', sub:'All my client call knowledge on personal branding. Ask anything, anytime.',
+   price:'€19.99', per:'/Month', thumb:'img/revnue-thumb.png', hero:'img/revnue-hero.png', cta:'Get Access to Alfred', buy:'Get Access to Alfred', nomore:true,
+   link:'https://buy.stripe.com/14A7sMbhObpn04N9YIejK03',
+   body:['Alfred is an AI agent built on every single client call I have ever had and will have.','Every strategy, every principle and every metaphor on building a personal brand, available to you 24/7.','→ Not sure what to post? Ask Alfred.','→ Not sure if your hook is good? Ask Alfred.','→ Not making progress and don’t know why? Ask Alfred.','Start now and build a personal brand that makes you revenue.','(Alfred is an Artifact in Claude)']},
+  {id:'revnue-consulting-group', title:'Revnue Consulting Group', sub:'€120 today, then €240 per month for two months.',
+   price:'€120', thumb:'img/revnue-thumb.png', hero:'img/revnue-hero.png', cta:'Join the Group', buy:'Join Now',
+   link:'https://buy.stripe.com/3cI9AUadKfFD4l30o8ejK00',
+   body:['Pay €120 today, then €240 per month for two months.']}
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const price = p => `<div class="price">${esc(p.price)}${p.old?`<s>${esc(p.old)}</s>`:''}${p.per?`<small>${esc(p.per)}</small>`:''}</div>`;
+const pad = n => String(n).padStart(2,'0');
+const key = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today = new Date(); today.setHours(0,0,0,0);
+const open = new Set(Array.from({length:14},(_,i)=>{const d=new Date(today);d.setDate(d.getDate()+i+1);return key(d);}));
+const SLOTS = Array.from({length:37},(_,i)=>{const m=540+i*15;return `${pad(Math.floor(m/60))}:${pad(m%60)}`;});
+const fmt12 = t => {let [h,m]=t.split(':').map(Number);const ap=h<12?'AM':'PM';h=h%12||12;return `${pad(h)}:${pad(m)} ${ap}`;};
+const S = {month:new Date(today.getFullYear(),today.getMonth(),1), date:'', time:''};
+function calHTML(){
+  const m=S.month, first=(m.getDay()+6)%7, start=new Date(m); start.setDate(1-first);
+  const last=new Date(today);last.setDate(last.getDate()+14);
+  const canPrev = m > new Date(today.getFullYear(),today.getMonth(),1);
+  const canNext = new Date(m.getFullYear(),m.getMonth()+1,1) <= last;
+  let cells='';
+  for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);const k=key(d);
+    cells += open.has(k) ? `<button data-d="${k}" aria-pressed="${S.date===k}" aria-label="${d.toDateString()}">${d.getDate()}</button>`
+                         : `<span class="d ${d.getMonth()!==m.getMonth()?'out':''}">${d.getDate()}</span>`;}
+  return `<div class="mh"><button data-nav="-1" ${canPrev?'':'disabled'} aria-label="Previous month">‹</button><b>${m.toLocaleString('en-US',{month:'long',year:'numeric'})}</b><button data-nav="1" ${canNext?'':'disabled'} aria-label="Next month">›</button></div>
+  <div class="days">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(w=>`<span class="wd">${w}</span>`).join('')}${cells}</div>`;
+}
+function timesHTML(){
+  const d=new Date(S.date+'T12:00');
+  return `<div class="mh"><button data-back aria-label="Back to dates">‹</button><span class="ttl">${d.toLocaleDateString('en-US',{weekday:'short',month:'long',day:'numeric',year:'numeric'})} (60 min)</span><span style="width:32px"></span></div>
+  <div class="tz">Europe/Berlin</div>
+  <div class="times">${SLOTS.map(t=>`<button data-t="${t}" aria-pressed="${S.time===t}">${fmt12(t)}</button>`).join('')}</div>`;
+}
+const bookLink = p => `${p.link}?client_reference_id=${S.date}_${S.time.replace(':','')}`;
+const buyBtn = (p, label) => p.booking
+  ? `<button class="btn" data-book ${S.date&&S.time?'':'disabled'}>${esc(label)}</button>`
+  : `<a class="btn" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(label)}</a>`;
+const card = p => `
+  <article class="card" style="order:${P.indexOf(p)}">
+    <div class="top"><img src="${p.thumb}" alt=""><div><h3>${esc(p.title)}</h3><p>${esc(p.sub)}</p>${price(p)}</div></div>
+    ${p.ready?'<div class="ready"><i>↓</i>Ready To Download</div>':''}
+    ${p.booking?`<div class="cal">${calHTML()}</div><a class="btn" href="#${p.id}">${esc(p.cta)}</a>`:buyBtn(p, p.cta)}
+    ${p.nomore?'':`<a class="more" href="#${p.id}">Learn More</a>`}
+  </article>`;
+const col = ids => '<div>' + ids.map(i => card(P[i])).join('') + '</div>';
+const cards = document.getElementById('cards');
+const renderHome = () => cards.innerHTML = col([0,2]) + col([1,3]);
+const home = document.getElementById('home'), det = document.getElementById('detail');
+function renderBooking(){
+  const box = det.querySelector('[data-booking]'); if(!box) return;
+  box.innerHTML = S.date ? timesHTML() : `<div class="ttl">Choose Date</div><div class="tz">Europe/Berlin</div>${calHTML()}`;
+  det.querySelectorAll('[data-book]').forEach(b=>b.disabled=!(S.date&&S.time));
+}
+function route(){
+  const p = P.find(x => x.id === location.hash.slice(1));
+  if(!p){ renderHome(); home.hidden=false; det.hidden=true; return; }
+  det.innerHTML = `
+    <a class="back" href="#" aria-label="Back">‹</a>
+    <section class="pg">
+      <div class="hero"><img src="${p.hero}" alt="${esc(p.title)}"></div>
+      <h1>${esc(p.title)}</h1>${price(p)}
+      ${p.body.map(t=>`<p>${esc(t)}</p>`).join('')}
+      ${p.booking?'<h2>Work With Me 1:1</h2><div class="cal" data-booking></div>':''}
+    </section>
+    <div class="bar">${price(p)}${buyBtn(p, p.buy)}</div>`;
+  renderBooking();
+  home.hidden=true; det.hidden=false; scrollTo(0,0);
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if(!t) return;
+  const p = P.find(x=>x.booking);
+  if(t.dataset.nav){ S.month=new Date(S.month.getFullYear(),S.month.getMonth()+Number(t.dataset.nav),1); det.hidden ? renderHome() : renderBooking(); }
+  else if(t.dataset.d){ S.date=t.dataset.d; S.time=''; det.hidden ? (location.hash=p.id) : renderBooking(); }
+  else if(t.dataset.t){ S.time=t.dataset.t; renderBooking(); }
+  else if('back' in t.dataset){ S.date=''; S.time=''; renderBooking(); }
+  else if('book' in t.dataset && S.date && S.time){ location.href = bookLink(p); }
+});
+addEventListener('hashchange', route); route();
+}
+</script>
+</body>
+</html>
