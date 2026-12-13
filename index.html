@@ -37,7 +37,8 @@ button{font-family:inherit}
 .ready i{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#fff;color:#000;font-style:normal;font-size:11px;font-weight:700}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;height:52px;background:#fff;color:#000;font:600 16px/1 var(--sans);text-decoration:none;border-radius:8px;border:0;cursor:pointer;box-shadow:0 5px 15px rgba(0,0,0,.15)}
 .btn:disabled{opacity:.45;cursor:default}
-.btn:not(:disabled):hover{opacity:.88}
+.more{display:block;text-align:center;font:600 14px/1 var(--sans);text-decoration:none;color:#fff;padding:4px 0}
+.btn:not(:disabled):hover,.more:hover{opacity:.88}
 footer{text-align:center;color:var(--mute);font-size:13px;margin-top:80px}
 .cal{background:var(--box);border-radius:8px;padding:16px 12px}
 .mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
@@ -60,7 +61,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin-top:80px}
 .pg{max-width:700px;margin:0 auto;padding:30px 20px 120px}
 .hero{position:relative}
 .hero img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:4px}
-.back{position:absolute;top:12px;left:12px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.24);background:rgba(0,12,27,.48);color:#fff;display:grid;place-items:center;text-decoration:none;font-size:20px;z-index:2}
+.back{margin:0 0 16px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.24);background:rgba(0,12,27,.48);color:#fff;display:grid;place-items:center;text-decoration:none;font-size:20px}
 .pg h1{font-size:34px;line-height:1.1;margin:24px 0 10px}
 .pg .price{font-size:20px;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:22px}
 .pg p{margin:0 0 14px}
@@ -72,7 +73,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin-top:80px}
 .side img{width:180px;height:180px;border-radius:50%;object-fit:cover;margin-bottom:24px}
 .side h1{font-size:32px;line-height:1}
 .pg{margin:0 0 0 93px;max-width:660px;padding:30px 0 120px}}
-@media(max-width:600px){.pg{padding:0 0 120px}.hero img{border-radius:0}.pg>:not(.hero){margin-left:16px;margin-right:16px}.pg h1{font-size:30px}.pg .price{font-size:24px}}
+@media(max-width:600px){.pg{padding:0 0 120px}.pg .back{margin-top:12px}.hero img{border-radius:0}.pg>:not(.hero){margin-left:16px;margin-right:16px}.pg h1{font-size:30px}.pg .price{font-size:24px}}
 .bar{position:fixed;left:12px;right:12px;bottom:12px;max-width:676px;margin:0 auto;transform:translateY(calc(100% + 12px));opacity:0;pointer-events:none;transition:transform .15s ease-out,opacity .15s ease-out;box-shadow:0 8px 30px rgba(0,0,0,.5);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 10px 10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:3}
 .bar.on{transform:none;opacity:1;pointer-events:auto}@media(min-width:1280px){.bar{display:none!important}}
 .pg .bar .price{border:0;padding:0;margin:0;font-size:18px}.pg .bar .price small{display:block;margin:2px 0 0;font-size:12px}.bar .btn{width:auto;height:42px;padding:0 20px;font-size:15px}
@@ -102,7 +103,7 @@ const P = [
    link:'https://buy.stripe.com/4gMaEYfy4653g3L9YIejK02',
    body:["Maybe your content isn't landing. Maybe you're stuck at the same follower count. Maybe you post all the time and it never turns into a real audience. This is built to change that.",'Content:','1. 60-Minute 1:1 Call: We analyze your account and current content from A to Z and identify exactly what is holding your growth back.','2. Content Strategy: We create a full content strategy tailored to your account, including what content you should create, how you should structure it, and what you need to focus on.','3. Action Plan: You leave the call with a clear action plan and know exactly what to implement next to grow your personal brand.','Stop posting into the void and start building a personal brand that compounds.']},
   {id:'alfred-the-personal-branding-ai-agent', title:'Alfred: The Personal Branding AI Agent', sub:'All my client call knowledge on personal branding. Ask anything, anytime.',
-   price:'€19.99', per:'/Month', thumb:'img/revnue-thumb.png', hero:'img/revnue-hero.png', cta:'Get Access to Alfred', buy:'Get Access to Alfred', then:'€19.99 / month',
+   price:'€19.99', per:'/Month', thumb:'img/revnue-thumb.png', hero:'img/revnue-hero.png', cta:'Get Access to Alfred', buy:'Get Access to Alfred', then:'€19.99 / month', nomore:true,
    link:'https://buy.stripe.com/14A7sMbhObpn04N9YIejK03',
    body:['Alfred is an AI agent built on every single client call I have ever had and will have.','Every strategy, every principle and every metaphor on building a personal brand, available to you 24/7.','→ Not sure what to post? Ask Alfred.','→ Not sure if your hook is good? Ask Alfred.','→ Not making progress and don’t know why? Ask Alfred.','Start now and build a personal brand that makes you revenue.','(Alfred is an Artifact in Claude)']},
   {id:'revnue-consulting-group', title:'Revnue Consulting Group', sub:'€120 today, then €240 per month for two months.',
@@ -163,11 +164,10 @@ function route(){
   const p = P.find(x => x.id === location.hash.slice(1));
   if(!p){ renderHome(); home.hidden=false; det.hidden=true; return; }
   det.innerHTML = `
-    <a class="back" href="#" aria-label="Back">‹</a>
     <div class="pgw">
     <aside class="side"><img src="img/profil.jpg" alt="Daniel Kunert"><h1>Daniel Kunert</h1>${document.querySelector('.ig').outerHTML}</aside>
     <section class="pg">
-      <div class="hero"><img src="${p.hero}" alt="${esc(p.title)}"></div>
+      <a class="back" href="#" aria-label="Back">‹</a><div class="hero"><img src="${p.hero}" alt="${esc(p.title)}"></div>
       <h1>${esc(p.title)}</h1>${price(p)}
       ${p.body.map(t=>`<p>${esc(t)}</p>`).join('')}
       <h2>${p.booking?'Work With Me 1:1':esc(p.cta)}</h2>${p.booking?`<div class="cal" data-booking style="margin-bottom:32px"></div>`:''}
