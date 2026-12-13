@@ -37,8 +37,7 @@ button{font-family:inherit}
 .ready i{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#fff;color:#000;font-style:normal;font-size:11px;font-weight:700}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;height:52px;background:#fff;color:#000;font:600 16px/1 var(--sans);text-decoration:none;border-radius:8px;border:0;cursor:pointer;box-shadow:0 5px 15px rgba(0,0,0,.15)}
 .btn:disabled{opacity:.45;cursor:default}
-.more{display:block;text-align:center;font:600 14px/1 var(--sans);text-decoration:none;color:#fff;padding:4px 0}
-.btn:not(:disabled):hover,.more:hover{opacity:.88}
+.btn:not(:disabled):hover{opacity:.88}
 footer{text-align:center;color:var(--mute);font-size:13px;margin-top:80px}
 .cal{background:var(--box);border-radius:8px;padding:16px 12px}
 .mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
@@ -103,7 +102,7 @@ const P = [
    link:'https://buy.stripe.com/4gMaEYfy4653g3L9YIejK02',
    body:["Maybe your content isn't landing. Maybe you're stuck at the same follower count. Maybe you post all the time and it never turns into a real audience. This is built to change that.",'Content:','1. 60-Minute 1:1 Call: We analyze your account and current content from A to Z and identify exactly what is holding your growth back.','2. Content Strategy: We create a full content strategy tailored to your account, including what content you should create, how you should structure it, and what you need to focus on.','3. Action Plan: You leave the call with a clear action plan and know exactly what to implement next to grow your personal brand.','Stop posting into the void and start building a personal brand that compounds.']},
   {id:'alfred-the-personal-branding-ai-agent', title:'Alfred: The Personal Branding AI Agent', sub:'All my client call knowledge on personal branding. Ask anything, anytime.',
-   price:'€19.99', per:'/Month', thumb:'img/revnue-thumb.png', hero:'img/revnue-hero.png', cta:'Get Access to Alfred', buy:'Get Access to Alfred', then:'€19.99 / month', nomore:true,
+   price:'€19.99', per:'/Month', thumb:'img/revnue-thumb.png', hero:'img/revnue-hero.png', cta:'Get Access to Alfred', buy:'Get Access to Alfred', then:'€19.99 / month',
    link:'https://buy.stripe.com/14A7sMbhObpn04N9YIejK03',
    body:['Alfred is an AI agent built on every single client call I have ever had and will have.','Every strategy, every principle and every metaphor on building a personal brand, available to you 24/7.','→ Not sure what to post? Ask Alfred.','→ Not sure if your hook is good? Ask Alfred.','→ Not making progress and don’t know why? Ask Alfred.','Start now and build a personal brand that makes you revenue.','(Alfred is an Artifact in Claude)']},
   {id:'revnue-consulting-group', title:'Revnue Consulting Group', sub:'€120 today, then €240 per month for two months.',
@@ -150,7 +149,6 @@ const card = p => `
     <div class="top"><img src="${p.thumb}" alt=""><div><h3>${esc(p.title)}</h3><p>${esc(p.sub)}</p>${price(p)}</div></div>
     ${p.ready?'<div class="ready"><i>↓</i>Ready To Download</div>':''}
     ${p.booking?`<div class="cal">${calHTML()}</div>`:''}<a class="btn" href="#${p.id}">${esc(p.cta)}</a>
-    ${p.nomore?'':`<a class="more" href="#${p.id}">Learn More</a>`}
   </article>`;
 const col = ids => '<div>' + ids.map(i => card(P[i])).join('') + '</div>';
 const cards = document.getElementById('cards');
