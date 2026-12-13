@@ -65,18 +65,16 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin-top:80px}
 .pg h1{font-size:34px;line-height:1.1;margin:24px 0 10px}
 .pg .price{font-size:20px;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:22px}
 .pg p{margin:0 0 14px}
-.pg h2{font-size:30px;text-align:center;margin:28px 0 20px;padding-top:24px;border-top:1px solid var(--line)}
-.pg .buy{margin-bottom:24px}
+.pg h2{font-size:30px;text-align:center;margin:40px 0 32px;padding-top:40px;border-top:1px solid var(--line)}
 @media(min-width:1024px){.pgw{display:grid;grid-template-columns:435px minmax(0,1fr)}
 .side{display:grid;place-items:center;align-content:center;position:sticky;top:0;height:100vh;text-align:center}
 .side img{width:180px;height:180px;border-radius:50%;object-fit:cover;margin-bottom:24px}
 .side h1{font-size:32px;line-height:1}
-.pg{margin:0 0 0 93px;max-width:660px;padding:30px 0 120px}
-.bar{display:none!important}}
+.pg{margin:0 0 0 93px;max-width:660px;padding:30px 0 120px}}
 @media(max-width:600px){.pg{padding:0 0 120px}.hero img{border-radius:0}.pg>:not(.hero){margin-left:16px;margin-right:16px}.pg h1{font-size:30px}.pg .price{font-size:24px}}
-.bar{position:fixed;left:0;right:0;bottom:12px;max-width:676px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 10px 10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:3}
-.bar .btn{width:auto;height:42px;padding:0 20px;font-size:15px}
-@media(max-width:767px){.grid{grid-template-columns:minmax(0,1fr)}.grid>div{display:contents}.head{margin-bottom:48px}.bar{left:12px;right:12px}}
+.pg .bar{position:sticky;bottom:12px;margin-top:40px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 10px 10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:3}
+.pg .bar .price{border:0;padding:0;margin:0;font-size:18px}.pg .bar .price small{display:block;margin:2px 0 0;font-size:12px}.bar .btn{width:auto;height:42px;padding:0 20px;font-size:15px}
+@media(max-width:767px){.grid{grid-template-columns:minmax(0,1fr)}.grid>div{display:contents}.head{margin-bottom:48px}}
 </style>
 </head>
 <body>
@@ -167,10 +165,10 @@ function route(){
       <div class="hero"><a class="back" href="#" aria-label="Back">‹</a><img src="${p.hero}" alt="${esc(p.title)}"></div>
       <h1>${esc(p.title)}</h1>${price(p)}
       ${p.body.map(t=>`<p>${esc(t)}</p>`).join('')}
-      ${p.booking?`<h2>Work With Me 1:1</h2><div class="cal" data-booking></div><div class="buy" style="margin-top:16px">${buyBtn(p, p.buy)}</div>`:`<h2>${esc(p.cta)}</h2><div class="buy">${buyBtn(p, p.buy)}</div>`}
+      ${p.booking?`<h2>Work With Me 1:1</h2><div class="cal" data-booking></div>`:''}
+      <div class="bar">${price(p)}${buyBtn(p, p.buy)}</div>
     </section>
-    </div>
-    <div class="bar">${price(p)}${buyBtn(p, p.buy)}</div>`;
+    </div>`;
   renderBooking();
   home.hidden=true; det.hidden=false; scrollTo(0,0);
 }
