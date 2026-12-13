@@ -11,6 +11,7 @@
 :root{--bg:#000c1b;--line:rgba(255,255,255,.2);--ink:#fff;--mute:rgba(255,255,255,.533);--box:#1b2533;
 --sans:'DM Sans','Segoe UI',system-ui,sans-serif;--serif:'Instrument Serif','Playfair Display',Georgia,serif;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+p,li,small,.sum span{text-wrap:pretty}h1,h2,h3{text-wrap:balance}
 body{margin:0;background:var(--bg);color:#ededed;font:16px/1.5 var(--sans);overflow-x:clip}
 h1,h2,h3{margin:0;font-weight:400;font-family:var(--serif);color:var(--ink)}
 a{color:inherit}
@@ -39,7 +40,7 @@ button{font-family:inherit}
 .btn:disabled{opacity:.45;cursor:default}
 .more{display:block;text-align:center;font:600 14px/1 var(--sans);text-decoration:none;color:#fff;padding:4px 0}
 .btn:not(:disabled):hover,.more:hover{opacity:.88}
-footer{text-align:center;color:var(--mute);font-size:13px;margin-top:80px}
+footer{text-align:center;color:var(--mute);font-size:13px;margin:16px 0}
 .cal{background:var(--box);border-radius:8px;padding:16px 12px}
 .mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .mh b{background:rgba(255,255,255,.1);border-radius:999px;padding:4px 14px;font-size:14px;font-weight:700;color:#fff}
@@ -58,7 +59,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin-top:80px}
 .times button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
 .pgw{display:block}
 .side{display:none}
-.pg{max-width:700px;margin:0 auto;padding:30px 20px 120px}
+.pg{max-width:700px;margin:0 auto;padding:30px 20px 30px}
 .hero{position:relative}
 .hero img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:4px}
 .back{margin:0 0 16px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.24);background:rgba(0,12,27,.48);color:#fff;display:grid;place-items:center;text-decoration:none;font-size:20px}
@@ -72,8 +73,8 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin-top:80px}
 .side{display:grid;place-items:center;align-content:center;position:sticky;top:0;height:100vh;text-align:center}
 .side img{width:180px;height:180px;border-radius:50%;object-fit:cover;margin-bottom:24px}
 .side h1{font-size:32px;line-height:1}
-.pg{margin:0 0 0 93px;max-width:660px;padding:30px 0 120px}}
-@media(max-width:600px){.pg{padding:0 0 120px}.pg .back{margin-top:12px}.hero img{border-radius:0}.pg>:not(.hero){margin-left:16px;margin-right:16px}.pg h1{font-size:30px}.pg .price{font-size:24px}}
+.pg{margin:0 0 0 93px;max-width:660px;padding:30px 0 30px}}
+@media(max-width:600px){.pg{padding:0 0 16px}.pg .back{margin-top:12px}.hero img{border-radius:0}.pg>:not(.hero){margin-left:16px;margin-right:16px}.pg h1{font-size:30px}.pg .price{font-size:24px}}
 .bar{position:fixed;left:12px;right:12px;bottom:12px;max-width:676px;margin:0 auto;transform:translateY(calc(100% + 12px));opacity:0;pointer-events:none;transition:transform .15s ease-out,opacity .15s ease-out;box-shadow:0 8px 30px rgba(0,0,0,.5);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 10px 10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:3}
 .bar.on{transform:none;opacity:1;pointer-events:auto}@media(min-width:1280px){.bar{display:none!important}}
 .pg .bar .price{border:0;padding:0;margin:0;font-size:18px}.pg .bar .price small{display:block;margin:2px 0 0;font-size:12px}.bar .btn{width:auto;height:42px;padding:0 20px;font-size:15px}
@@ -102,17 +103,22 @@ const P = [
    price:'€99', thumb:'img/revnue-thumb.png', hero:'img/revnue-hero.png', cta:'Book a 1:1 Call with Me', buy:'Book a Call', booking:true,
    link:'https://buy.stripe.com/4gMaEYfy4653g3L9YIejK02',
    body:["Maybe your content isn't landing. Maybe you're stuck at the same follower count. Maybe you post all the time and it never turns into a real audience. This is built to change that.",'Content:','1. 60-Minute 1:1 Call: We analyze your account and current content from A to Z and identify exactly what is holding your growth back.','2. Content Strategy: We create a full content strategy tailored to your account, including what content you should create, how you should structure it, and what you need to focus on.','3. Action Plan: You leave the call with a clear action plan and know exactly what to implement next to grow your personal brand.','Stop posting into the void and start building a personal brand that compounds.']},
+  {id:'revnue-1-1-call', title:'Revnue 1:1 Call', sub:'60 minutes 1:1 on your branding, marketing and monetization.',
+   price:'€150', thumb:'img/revnue-thumb.png', hero:'img/revnue-hero.png', cta:'Book a 1:1 Call', buy:'Book a Call', booking:true, nohomecal:true,
+   link:'https://buy.stripe.com/bJeeVegC80KJ4l36MwejK04',
+   body:['60 minutes 1:1 on your branding, marketing and monetization.']},
   {id:'alfred-the-personal-branding-ai-agent', title:'Alfred: The Personal Branding AI Agent', sub:'All my client call knowledge on personal branding. Ask anything, anytime.',
-   price:'€19.99', per:'/ month', thumb:'img/revnue-thumb.png', hero:'img/revnue-hero.png', cta:'Get Access to Alfred', buy:'Get Access to Alfred', then:'€19.99 / month', nomore:true,
+   price:'€19.99', per:'/Month', thumb:'img/revnue-thumb.png', hero:'img/revnue-hero.png', cta:'Get Access to Alfred', buy:'Get Access to Alfred', rows:[['Today','€19.99'],['Then','€19.99 /Month']], total:['Total today','€19.99'], nomore:true,
    link:'https://buy.stripe.com/14A7sMbhObpn04N9YIejK03',
    body:['Alfred is an AI agent built on every single client call I have ever had and will have.','Every strategy, every principle and every metaphor on building a personal brand, available to you 24/7.','→ Not sure what to post? Ask Alfred.','→ Not sure if your hook is good? Ask Alfred.','→ Not making progress and don’t know why? Ask Alfred.','Start now and build a personal brand that makes you revenue.','(Alfred is an Artifact in Claude)']},
   {id:'revnue-consulting-group', title:'Revnue Consulting Group', sub:'€120 today, then €240 per month for two months.',
-   price:'€120', per:'today, then 2 × €240 / month', thumb:'img/revnue-thumb.png', hero:'img/revnue-hero.png', cta:'Join the Group', buy:'Join Now', then:'2 × €240 / month', total:'€600',
+   price:'€120', per:'today, then 2 × €240 / month', cardper:'', thumb:'img/revnue-thumb.png', hero:'img/revnue-hero.png', cta:'Join the Group', buy:'Join Now', rows:[['Today','€120'],['Month 2','€240'],['Month 3','€240']], total:['Total','€600'],
    link:'https://buy.stripe.com/3cI9AUadKfFD4l30o8ejK00?prefilled_promo_code=GROUP',
-   body:["Revenue Consulting helps you grow your personal brand on social media. The path is simple: attention first, then trust, then revenue. Attention gets people to notice you. Trust makes them believe you. Revenue is what follows.", "Maybe your content isn't landing. Maybe you're stuck at the same follower count. Maybe you post all the time and it never turns into a real audience. This is built to change that.", "You will learn how to create content that reaches people who don't follow you yet, write hooks that stop the scroll, and grow a brand that people trust and keep coming back to. This is not theory. It is direct, practical strategy built around your account and your individual situation.", "Over the next 12 weeks, you will understand why your content isn't reaching people and make the exact changes to grow a brand that people notice, trust, and buy from.", "Content:", "1. Onboarding Call: We build your personalized growth strategy.", "2. Weekly Group Calls: In a small group (4-6 people), we work on your content, hooks, and distribution.", "3. 24/7 Support: Got a question? Reach out anytime in the WhatsApp group.", "Stop posting into the void and start building a personal brand that compounds.", "Pay €120 today, then €240 per month for two months."]}
+   body:["Revenue Consulting helps you grow your personal brand on social media. The path is simple: attention first, then trust, then revenue. Attention gets people to notice you. Trust makes them believe you. Revenue is what follows.", "Maybe your content isn't landing. Maybe you're stuck at the same follower count. Maybe you post all the time and it never turns into a real audience. This is built to change that.", "You will learn how to create content that reaches people who don't follow you yet, write hooks that stop the scroll, and grow a brand that people trust and keep coming back to. This is not theory. It is direct, practical strategy built around your account and your individual situation.", "Over the next 12 weeks, you will understand why your content isn't reaching people and make the exact changes to grow a brand that people notice, trust, and buy from.", "Content:", "1. Onboarding Call: We build your personalized growth strategy.", "2. Weekly Group Calls: In a small group (4-⁠6 people), we work on your content, hooks, and distribution.", "3. 24/7 Support: Got a question? Reach out anytime in the WhatsApp group.", "Stop posting into the void and start building a personal brand that compounds.", "Pay €120 today, then €240 per month for two months."]}
 ];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const sum = p => `<div class="sum"><div><span>${p.total?'Today':'Subtotal'} :</span><span>${esc(p.price)}</span></div>${p.then?`<div><span>Then :</span><span>${esc(p.then)}</span></div>`:''}<hr><div class="tot"><span>${p.total?'Total':'Total today'} :</span><span>${esc(p.total||p.price)}</span></div></div>`;
+const sum = p => { const rows = p.rows || [['Subtotal', p.price]]; const tot = p.total || ['Total', p.price];
+  return `<div class="sum">${rows.map(r=>`<div><span>${esc(r[0])} :</span><span>${esc(r[1])}</span></div>`).join('')}<hr><div class="tot"><span>${esc(tot[0])} :</span><span>${esc(tot[1])}</span></div></div>`; };
 function barCheck(){ const bar=det.querySelector('.bar'), b=det.querySelector('.buy'); if(!bar||!b||det.hidden) return; const r=b.getBoundingClientRect(); bar.classList.toggle('on', scrollY>120 && (r.top>innerHeight || r.bottom<0)); }
 addEventListener('scroll', barCheck, {passive:true}); addEventListener('resize', barCheck);
 const price = p => `<div class="price">${esc(p.price)}${p.old?`<s>${esc(p.old)}</s>`:''}${p.per?`<small>${esc(p.per)}</small>`:''}</div>`;
@@ -147,21 +153,23 @@ const buyBtn = (p, label) => p.booking
   : `<a class="btn" href="${esc(p.link)}">${esc(label)}</a>`;
 const card = p => `
   <article class="card" style="order:${P.indexOf(p)}">
-    <div class="top"><img src="${p.thumb}" alt=""><div><h3>${esc(p.title)}</h3><p>${esc(p.sub)}</p>${price(p)}</div></div>
+    <div class="top"><img src="${p.thumb}" alt=""><div><h3>${esc(p.title)}</h3><p>${esc(p.sub)}</p>${price('cardper' in p ? {...p, per:p.cardper} : p)}</div></div>
     ${p.ready?'<div class="ready"><i>↓</i>Ready To Download</div>':''}
-    ${p.booking?`<div class="cal">${calHTML()}</div>`:''}<a class="btn" href="#${p.id}">${esc(p.cta)}</a>
+    ${p.booking&&!p.nohomecal?`<div class="cal">${calHTML()}</div>`:''}<a class="btn" href="#${p.id}">${esc(p.cta)}</a>
   </article>`;
 const col = ids => '<div>' + ids.map(i => card(P[i])).join('') + '</div>';
 const cards = document.getElementById('cards');
-const renderHome = () => cards.innerHTML = col([0,2]) + col([1,3]);
+const renderHome = () => cards.innerHTML = col([0,3,2]) + col([1,4]);
 const home = document.getElementById('home'), det = document.getElementById('detail');
 function renderBooking(){
   const box = det.querySelector('[data-booking]'); if(!box) return;
   box.innerHTML = S.date ? timesHTML() : `<div class="ttl">Choose Date</div><div class="tz">Europe/Berlin</div>${calHTML()}`;
   det.querySelectorAll('[data-book]').forEach(b=>b.disabled=!(S.date&&S.time));
 }
+let lastId='';
 function route(){
   const p = P.find(x => x.id === location.hash.slice(1));
+  if(p && lastId && lastId!==p.id){ S.date=''; S.time=''; } lastId = p ? p.id : lastId;
   if(!p){ renderHome(); home.hidden=false; det.hidden=true; return; }
   det.innerHTML = `
     <div class="pgw">
@@ -180,9 +188,9 @@ function route(){
 }
 document.addEventListener('click', e => {
   const t = e.target.closest('button'); if(!t) return;
-  const p = P.find(x=>x.booking);
+  const p = det.hidden ? P.find(x=>x.booking && !x.nohomecal) : P.find(x=>x.id===location.hash.slice(1));
   if(t.dataset.nav){ S.month=new Date(S.month.getFullYear(),S.month.getMonth()+Number(t.dataset.nav),1); det.hidden ? renderHome() : renderBooking(); }
-  else if(t.dataset.d){ S.date=t.dataset.d; S.time=''; det.hidden ? (location.hash=p.id) : renderBooking(); }
+  else if(t.dataset.d){ S.date=t.dataset.d; S.time=''; det.hidden ? (lastId=p.id, location.hash=p.id) : renderBooking(); }
   else if(t.dataset.t){ S.time=t.dataset.t; renderBooking(); }
   else if('back' in t.dataset){ S.date=''; S.time=''; renderBooking(); }
   else if('book' in t.dataset && S.date && S.time){ location.href = bookLink(p); }
