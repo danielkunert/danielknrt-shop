@@ -169,8 +169,11 @@ function renderBooking(){
   det.querySelectorAll('[data-book]').forEach(b=>b.disabled=!(S.date&&S.time));
 }
 let lastId='';
+// Produkt aus dem # oder aus dem Ordner im Link (z. B. /danielknrt-shop/the-art-of-quiet-class)
+const START = (location.pathname.match(/\/([a-z0-9-]+)\/?$/)||[])[1] || '';
+const curId = () => location.hash.slice(1) || START;
 function route(){
-  const p = P.find(x => x.id === location.hash.slice(1));
+  const p = P.find(x => x.id === curId());
   if(p && lastId && lastId!==p.id){ S.date=''; S.time=''; } lastId = p ? p.id : lastId;
   if(!p){ renderHome(); home.hidden=false; det.hidden=true; return; }
   det.innerHTML = `
@@ -189,7 +192,7 @@ function route(){
 }
 document.addEventListener('click', e => {
   const t = e.target.closest('button'); if(!t) return;
-  const p = det.hidden ? P.find(x=>x.booking && !x.nohomecal) : P.find(x=>x.id===location.hash.slice(1));
+  const p = det.hidden ? P.find(x=>x.booking && !x.nohomecal) : P.find(x=>x.id===curId());
   if(t.dataset.nav){ S.month=new Date(S.month.getFullYear(),S.month.getMonth()+Number(t.dataset.nav),1); det.hidden ? renderHome() : renderBooking(); }
   else if(t.dataset.d){ S.date=t.dataset.d; S.time=''; det.hidden ? (lastId=p.id, location.hash=p.id) : renderBooking(); }
   else if(t.dataset.t){ S.time=t.dataset.t; renderBooking(); }

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000c1b">
+<title>The Art of Quiet Class</title>
+<meta name="description" content="A structured blueprint to master discipline, appearance, communication, etiquette and culture.">
+<meta property="og:title" content="The Art of Quiet Class">
+<meta property="og:description" content="A structured blueprint to master discipline, appearance, communication, etiquette and culture.">
+<meta property="og:image" content="https://danielkunert.github.io/danielknrt-shop/img/ebook-cover.jpg">
+<style>html,body{background:#000c1b;margin:0}</style>
+<script>
+// Eigener Link ohne # zur E-Book Seite: lädt die Shop-Seite, die das Produkt aus diesem Ordnernamen öffnet.
+fetch('../index.html', {cache: 'no-cache'}).then(r => r.text()).then(h => {
+  h = h.replace(/<head>/i, '<head><base href="../">');
+  document.open(); document.write(h); document.close();
+}).catch(() => { location.replace('../#the-art-of-quiet-class'); });
+</script>
+</head>
+<body></body>
+</html>
