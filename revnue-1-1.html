@@ -107,5 +107,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin:16px 0}
 <script>
 document.querySelectorAll('input[name=plan]').forEach(r=>r.addEventListener('change',()=>{document.getElementById('go').href=r.value}));
 </script>
+<!-- Safari ab iOS 26 färbt die untere Leiste nach einem festen Element am unteren Rand; ohne eines bleibt sie grau. Dieser navy Streifen gibt ihr die Seitenfarbe. -->
+<div aria-hidden="true" style="position:fixed;left:0;right:0;bottom:0;height:12px;background:#000c1b;z-index:9"></div>
 </body>
 </html>
