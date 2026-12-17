@@ -157,7 +157,7 @@ const card = p => `
   <article class="card" style="order:${P.indexOf(p)}">
     <div class="top"><img src="${p.thumb}" alt=""><div><h3>${esc(p.title)}</h3><p>${esc(p.sub)}</p>${price('cardper' in p ? {...p, per:p.cardper} : p)}</div></div>
     ${p.ready?'<div class="ready"><i>↓</i>Ready To Download</div>':''}
-    ${p.booking&&!p.nohomecal?`<div class="cal">${calHTML()}</div>`:''}<a class="btn" href="#${p.id}">${esc(p.cta)}</a>
+    ${p.booking&&!p.nohomecal?`<div class="cal">${calHTML()}</div>`:''}<a class="btn" href="${p.id}/">${esc(p.cta)}</a>
   </article>`;
 const col = ids => '<div>' + ids.map(i => card(P[i])).join('') + '</div>';
 const cards = document.getElementById('cards');
@@ -180,7 +180,7 @@ function route(){
     <div class="pgw">
     <aside class="side"><img src="img/profil.jpg" alt="Daniel Kunert"><h1>Daniel Kunert</h1>${document.querySelector('.ig').outerHTML}</aside>
     <section class="pg">
-      <a class="back" href="#" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.625 6.75 9.375 12l5.25 5.25"/></svg></a><div class="hero"><img src="${p.hero}" alt="${esc(p.title)}"></div>
+      <a class="back" href="./" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.625 6.75 9.375 12l5.25 5.25"/></svg></a><div class="hero"><img src="${p.hero}" alt="${esc(p.title)}"></div>
       <h1>${esc(p.title)}</h1>${price(p)}
       ${p.body.map(t=>`<p>${esc(t)}</p>`).join('')}
       <h2>${p.booking?'Work With Me 1:1':esc(p.cta)}</h2>${p.booking?`<div class="cal" data-booking style="margin-bottom:32px"></div>`:''}
