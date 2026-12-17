@@ -6,7 +6,7 @@
 <title>Daniel Kunert</title>
 <meta name="claude:search" content="A dark navy link-in-bio shop page with a round profile photo, name and Instagram icon, followed by a two-column grid of product cards with thumbnails, prices and white buy buttons, including a booking calendar with time slots for a coaching call. Each product opens its own detail view with a wide header image, description and a sticky checkout bar. Similar to a creator storefront or link-in-bio store.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Serif&family=Urbanist:wght@600;700&family=Inter:wght@400;600&family=Nunito+Sans:wght@400&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#000c1b;--line:rgba(255,255,255,.2);--ink:#fff;--mute:rgba(255,255,255,.533);--box:#1b2533;
 --sans:'DM Sans','Segoe UI',system-ui,sans-serif;--serif:'Instrument Serif','Playfair Display',Georgia,serif;color-scheme:dark}
@@ -74,7 +74,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin:16px 0}
 .side img{width:180px;height:180px;border-radius:50%;object-fit:cover;margin-bottom:24px}
 .side h1{font-size:32px;line-height:1}
 .pg{margin:0;max-width:660px;padding:30px 0 30px}}
-@media(max-width:600px){.pg{padding:0 0 40vh}.pg .back{margin-top:12px}.hero img{border-radius:0}.pg>:not(.hero){margin-left:16px;margin-right:16px}.pg h1{font-size:30px}.pg .price{font-size:24px}}
+@media(max-width:600px){.pg{padding:0 0 40vh;position:relative}.hero img{border-radius:0}.pg>:not(.hero){margin-left:16px;margin-right:16px}.pg>.back{position:absolute;top:12px;left:12px;margin:0;z-index:2}.pg h1,.pg h2,.pg .price,.pg .sum .tot{font-family:Urbanist,var(--sans);font-weight:600}.pg>h1:not(.hero){font-size:24px;line-height:36px;margin:12px 16px 12px 20px}.pg>.price{font-size:24px;line-height:29px;padding-bottom:16px;margin-bottom:33px}.pg>.price s{margin-left:8px}.pg p{font:16px/24px "Nunito Sans",var(--sans);color:#fff;margin-bottom:16px}.pg h2{font-size:24px;line-height:28.8px;text-align:center}.pg .sum{font-family:Inter,var(--sans)}.pg .sum .tot{font-weight:700}.pg .buy .btn{font:600 18px/1 Inter,var(--sans)}}
 .bar{position:fixed;left:12px;right:12px;bottom:12px;max-width:676px;margin:0 auto;transform:translateY(calc(100% + 12px));opacity:0;pointer-events:none;transition:transform .15s ease-out,opacity .15s ease-out;box-shadow:0 8px 30px rgba(0,0,0,.5);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 10px 10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:3}
 .bar.on{transform:none;opacity:1;pointer-events:auto}@media(min-width:1280px){.bar{display:none!important}}
 .pg .bar .price{border:0;padding:0;margin:0;font-size:18px}.pg .bar .price small{display:block;margin:2px 0 0;font-size:12px}.bar .btn{width:auto;height:42px;padding:0 20px;font-size:15px}
@@ -175,7 +175,7 @@ function route(){
     <div class="pgw">
     <aside class="side"><img src="img/profil.jpg" alt="Daniel Kunert"><h1>Daniel Kunert</h1>${document.querySelector('.ig').outerHTML}</aside>
     <section class="pg">
-      <a class="back" href="#" aria-label="Back">‹</a><div class="hero"><img src="${p.hero}" alt="${esc(p.title)}"></div>
+      <a class="back" href="#" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><div class="hero"><img src="${p.hero}" alt="${esc(p.title)}"></div>
       <h1>${esc(p.title)}</h1>${price(p)}
       ${p.body.map(t=>`<p>${esc(t)}</p>`).join('')}
       <h2>${p.booking?'Work With Me 1:1':esc(p.cta)}</h2>${p.booking?`<div class="cal" data-booking style="margin-bottom:32px"></div>`:''}
